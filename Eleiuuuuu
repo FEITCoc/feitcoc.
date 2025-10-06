@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Mừng sinh nhật ELE iuuuuu ᰔᩚ </title>
+  <style>
+    
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .char, .emoji {
+      position: absolute;
+      animation: float 10s linear forwards;
+      white-space: nowrap;
+    }
+    @keyframes float {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+.flying {
+  position: absolute;
+  animation: float 10s linear forwards;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 10;
+}
+
+  </style>
+</head>
+<body>
+  <script>
+    const messages = [
+      "Chúc em sinh nhật thật rực rỡ như ánh nắng đầu ngày, ngọt ngào như viên kẹo tình yêu anh dành riêng cho em 🍬💘",
+      "Tuổi mới rồi, em phải hạnh phúc hơn, cười nhiều hơn, và yêu anh nhiều hơn nữa nhé 😚🎂",
+      "Nếu mỗi lời chúc là một vì sao, thì anh sẽ biến bầu trời đêm nay thành thiên hà dành riêng cho em ✨🌌",
+      "Sinh nhật em là ngày thế giới trở nên dịu dàng hơn, vì có một thiên thần được sinh ra 💝",
+      "Anh không giỏi nói lời hoa mỹ, nhưng hôm nay anh chỉ muốn nói: Em là điều tuyệt vời nhất từng xảy ra trong đời anh 🎉💖",
+      "Chúc em tuổi mới luôn được bao quanh bởi yêu thương, và nếu thiếu ai đó để yêu thì... anh tình nguyện làm người đó mãi mãi 🥰",
+      "Em không cần thổi nến để ước đâu, vì anh sẽ biến mọi điều em muốn thành sự thật 🎂💫"
+    ];
+
+    const emojis = ["🎂", "🎉", "💝", "🌟"];
+    function createFlyingImage(url) {
+  const img = document.createElement("img");
+  img.src = url;
+  img.className = "flying";
+  img.style.left = Math.random() * window.innerWidth + "px";
+  img.style.top = window.innerHeight + "px";
+  img.style.width = "200px";
+img.style.height = "auto";
+
+  document.body.appendChild(img);
+  setTimeout(() => img.remove(), 10000);
+}
+
+
+
+    function createMessage() {
+      const el = document.createElement("div");
+      el.className = "char";
+      el.textContent = messages[Math.floor(Math.random() * messages.length)];
+      el.style.left = Math.random() * window.innerWidth + "px";
+      el.style.top = window.innerHeight + "px";
+      el.style.fontSize = (Math.random() * 10 + 18) + "px";
+      el.style.color = `hsl(${Math.random() * 360}, 80%, 70%)`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 10000);
+    }
+
+    function createEmoji() {
+      const el = document.createElement("div");
+      el.className = "emoji";
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * window.innerWidth + "px";
+      el.style.top = window.innerHeight + "px";
+      el.style.fontSize = (Math.random() * 20 + 30) + "px";
+      el.style.color = "#fff";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 10000);
+    }
+    setInterval(() => {
+  const urls = [
+    "https://sf-static.upanhlaylink.com/img/image_20251006101b40dce7f7875cbf5daff2a3309ce3.jpg",
+    "https://sf-static.upanhlaylink.com/img/image_20251006c1a3c64653eeafad936bc18205d382f6.jpg",
+    "https://sf-static.upanhlaylink.com/img/image_20251006944ab80fad811710c658d0963ab77ffe.jpg",
+    "https://scontent.fhan5-3.fna.fbcdn.net/v/t1.15752-9/552697782_1124665286515955_398000635725262468_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeHs9eaqSHKs7yttnw9bmpNnRo_cvLIRFq9Gj9y8shEWr3X1AGpwXOb3V8AlnRtuffnv2Z2XcqHkPUaloeY8jMlz&_nc_ohc=UEegEeg6aVAQ7kNvwFzaWvF&_nc_oc=Adno1ncxu8Ivkqb_Y7tgbjCKXFBDLqsSfVI6lttAhMOUfIl9Lm_3zH_CRY9xCDKFPfoL_akwwTfccL05xAR2YdRP&_nc_zt=23&_nc_ht=scontent.fhan5-3.fna&oh=03_Q7cD3gGD7wpJULIARwYE--zoAzYvVMpsE1jINao3R5h9F54lXQ&oe=690B417D"
+  ];
+  const randomUrl = urls[Math.floor(Math.random() * urls.length)];
+  createFlyingImage(randomUrl);
+}, 2500);
+
+    setInterval(createMessage, 2000); 
+    setInterval(createEmoji, 1500);  
+  </script>
+</body>
+</html>
